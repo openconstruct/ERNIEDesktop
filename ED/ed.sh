@@ -7,6 +7,9 @@ BASE_DIR="$(cd "$(dirname "$0")" && pwd)"
 CHAT_DIR="$BASE_DIR/chat"
 SEARCH_DIR="$BASE_DIR/search"
 UI_FILE="$BASE_DIR/ernie.html"
+FLET_UI_FILE="$BASE_DIR/ernie_flet.py"
+FLET_VENV="$BASE_DIR/flet_venv"
+FLET_REQ="$BASE_DIR/flet_requirements.txt"
 USER_SEARCH_ENV=""
 
 # --- load environment overrides ---
@@ -161,6 +164,20 @@ select_search_python() {
 }
 
 open_ui() {
+  if [ "${USE_FLET:-1}" = "1" ]; then
+    if [ ! -d "$FLET_VENV" ]; then
+        echo "[*] Creating Flet virtual environment..."
+        python3 -m venv "$FLET_VENV"
+        "$FLET_VENV/bin/pip" install --upgrade pip
+        "$FLET_VENV/bin/pip" install -r "$FLET_REQ"
+    fi
+    echo "[*] Opening ERNIE Desktop UI with Flet..."
+    export MODEL_SERVER_URL="$MODEL_SERVER_URL"
+    export SEARCH_API_URL="$SEARCH_API_URL"
+    nohup "$FLET_VENV/bin/python3" "$FLET_UI_FILE" > "$BASE_DIR/flet.log" 2>&1 &
+    return
+  fi
+
   local url="file://$UI_FILE"
 
   if [ -n "${UI_BROWSER_CMD:-}" ]; then

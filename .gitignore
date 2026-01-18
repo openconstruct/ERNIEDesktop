@@ -1,0 +1,7 @@
+ED/flet_venv/
+__pycache__/
+*.pyc
+llama.log
+search.log
+llama.pid
+runtime-config.js

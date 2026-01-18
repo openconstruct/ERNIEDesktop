@@ -1,0 +1,6 @@
+flet==0.25.2
+httpx
+python-multipart
+markdown
+pypdf
+python-docx
